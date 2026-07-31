@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Milo Journal</title>
+<meta name="description" content="Privacy policy for the Milo Journal mood-tracking app.">
+<style>
+  :root {
+    --ink: #24211e;
+    --muted: #5f5a54;
+    --rule: #e3ded6;
+    --bg: #fbf9f5;
+    --accent: #7a6a58;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ece7e0;
+      --muted: #a9a29a;
+      --rule: #3a3632;
+      --bg: #1b1917;
+      --accent: #cbb89e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 3rem 1.25rem 5rem;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin: 0 0 .35rem;
+    letter-spacing: -0.01em;
+  }
+  .updated {
+    color: var(--muted);
+    font-size: .9rem;
+    margin: 0 0 2.25rem;
+  }
+  h2 {
+    font-size: 1.15rem;
+    margin: 2.5rem 0 .75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    letter-spacing: -0.005em;
+  }
+  p, li { margin: 0 0 .9rem; }
+  ul { padding-left: 1.25rem; }
+  strong { font-weight: 600; }
+  a { color: var(--accent); }
+  .contact {
+    margin-top: .5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-size: .9rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .back:hover { color: var(--accent); }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<a class="back" href="../">← Milo Journal</a>
+
+<h1>Privacy Policy — Milo Journal</h1>
+<p class="updated">Last updated: 30 July 2026</p>
+
+<p>Milo Journal (“the app”) is a mood-tracking journal. This policy explains what
+the app does and does not collect. It is written to match what the app’s code
+actually does; if the app changes, this policy is updated with it.</p>
+
+<h2>The short version</h2>
+<p><strong>Your journal entries never leave your phone.</strong> There is no
+account, no login, and no server that stores what you write. Everything you type
+is saved only in the app’s own storage on your device.</p>
+<p>The app does send <strong>anonymous usage analytics</strong> so we can see
+which parts of the app people use and where they get stuck.</p>
+
+<h2>What stays on your device only</h2>
+<p>All of this is stored locally on your phone and is never transmitted anywhere:</p>
+<ul>
+  <li><strong>The text of every journal entry.</strong></li>
+  <li>The emotions and sub-emotions attached to each entry.</li>
+  <li>Your name, if you enter one during onboarding.</li>
+  <li>Your settings: Milo’s colour, reminder times, sound preference.</li>
+  <li>Your streak history and entry count.</li>
+</ul>
+<p>Uninstalling the app deletes all of it permanently. There is no backup and no
+way for anyone — including us — to recover it.</p>
+
+<h2>What is collected</h2>
+<p>The app uses <strong>PostHog</strong> for anonymous product analytics. On first
+launch it generates a <strong>random identifier</strong> (a UUID) that is stored on
+your device and used to group your events together. It is not linked to your name,
+email, phone number, advertising ID, or any account, and it cannot be used to
+identify you.</p>
+<p>The events sent describe <strong>how the app is used</strong>, not what you
+wrote. For example:</p>
+<ul>
+  <li>Which screens are opened, and when.</li>
+  <li>Which <strong>emotion category</strong> was chosen (e.g. “happiness”,
+      “sadness”) — the category name only, never the entry text.</li>
+  <li>The <strong>word count</strong> and duration of an entry — numbers only,
+      never the words.</li>
+  <li>Streak length, entry count, and milestones reached.</li>
+  <li>Settings changes, such as turning sounds or reminders on or off.</li>
+  <li>Whether an entry was started and then abandoned.</li>
+</ul>
+<p>If you choose “Other” when asked why you want to journal and type your own
+answer, <strong>that short piece of text is sent with the analytics event.</strong>
+No other text you type in the app is ever transmitted.</p>
+<p>The PostHog SDK also records standard technical information with each event,
+such as your app version, operating system version, device model, locale and
+timezone.</p>
+
+<h2>What is never collected</h2>
+<ul>
+  <li>The content of your journal entries.</li>
+  <li>Your name.</li>
+  <li>Your email address, phone number, or contacts.</li>
+  <li>Your location.</li>
+  <li>Any advertising identifier.</li>
+</ul>
+<p>The app has no advertising, and no data is sold or shared with third parties
+for advertising or any other purpose. Analytics data is processed by PostHog
+solely to provide analytics to us.</p>
+
+<h2>Notifications</h2>
+<p>Daily reminders are <strong>local notifications</strong> scheduled by your
+device. They are not push notifications, nothing is sent from a server, and no
+data leaves your phone to deliver them. You can turn them off in Settings, or in
+your phone’s own notification settings.</p>
+
+<h2>Children</h2>
+<p>Milo Journal is not directed at children under 13 and does not knowingly
+collect information from them.</p>
+
+<h2>Your choices</h2>
+<ul>
+  <li><strong>Sounds and reminders</strong> can be turned off in the app’s
+      Settings.</li>
+  <li><strong>Deleting your data:</strong> uninstalling the app permanently
+      removes everything stored on your device. To request deletion of the
+      anonymous analytics associated with your device, email the address below —
+      include the date you installed the app so the records can be located.</li>
+</ul>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the “Last updated” date above changes with it. Material
+changes will be noted in the app’s release notes.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy or about your data:</p>
+<p class="contact"><a href="mailto:mirikle.dev@gmail.com">mirikle.dev@gmail.com</a></p>
+
+<footer>
+  Milo Journal · Android package <code>com.mirikle.milo</code>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milo Journal — a quiet place for how you feel</title>
+<meta name="description" content="Milo Journal is a mood journal for Android. Pick how you feel, write about it, and watch your patterns emerge. Your entries never leave your phone.">
+<link rel="icon" href="milo.png">
+<meta property="og:title" content="Milo Journal">
+<meta property="og:description" content="Your mind deserves a place to rest. A quiet mood journal and daily diary.">
+<meta property="og:image" content="milo.png">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --ink: #24211e;
+    --muted: #5f5a54;
+    --rule: #e3ded6;
+    --bg: #fbf9f5;
+    --card: #ffffff;
+    --accent: #7a6a58;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ece7e0;
+      --muted: #a9a29a;
+      --rule: #3a3632;
+      --bg: #1b1917;
+      --card: #232120;
+      --accent: #cbb89e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 3.5rem 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 40rem; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 3.5rem; }
+  .hero {
+    width: 150px; height: 150px;
+    display: block; margin: 0 auto 1.25rem;
+  }
+  h1 {
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 .5rem;
+  }
+  .tagline {
+    font-size: 1.2rem;
+    color: var(--muted);
+    margin: 0 0 1.5rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: .3rem .8rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: .8rem;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    margin: 2.75rem 0 .75rem;
+    letter-spacing: -0.005em;
+  }
+  p { margin: 0 0 1rem; }
+
+  .points { list-style: none; padding: 0; margin: 0; }
+  .points li {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    margin-bottom: .75rem;
+  }
+  .points strong { display: block; margin-bottom: .2rem; }
+  .points span { color: var(--muted); font-size: .95rem; }
+
+  a { color: var(--accent); }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: .9rem;
+    text-align: center;
+  }
+  footer a { margin: 0 .5rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <img class="hero" src="milo.png" alt="Milo, a hand-painted notebook character with closed eyes and a calm smile">
+  <h1>Milo Journal</h1>
+  <p class="tagline">Your mind deserves a place to rest.</p>
+  <span class="badge">In private beta</span>
+</header>
+
+<h2>What it is</h2>
+<p>A mood journal. You start by choosing how you actually feel — nine emotions,
+each with its own set of more specific ones underneath — and then you write.
+Over time you can look back and see the shape of it.</p>
+<p>Milo is the notebook who keeps you company while you do.</p>
+
+<h2>What makes it different</h2>
+<ul class="points">
+  <li>
+    <strong>Your entries never leave your phone</strong>
+    <span>No account, no login, no cloud, no server storing what you wrote.
+    Everything lives on your device.</span>
+  </li>
+  <li>
+    <strong>Feelings you can actually name</strong>
+    <span>Not a 1–5 slider. Nine emotions with sub-emotions underneath, because
+    “bad” and “anxious” and “lonely” are not the same day.</span>
+  </li>
+  <li>
+    <strong>Gentle, not gamified</strong>
+    <span>There is a streak, but nothing scolds you for missing a day. Writing
+    once is worth something on its own.</span>
+  </li>
+</ul>
+
+<h2>Where to get it</h2>
+<p>Milo Journal is being tested privately on Android and isn’t on Google Play
+yet. If you’d like to be a tester, or you want to know when it’s out, email
+<a href="mailto:mirikle.dev@gmail.com">mirikle.dev@gmail.com</a>.</p>
+
+<footer>
+  <a href="privacy/">Privacy policy</a> ·
+  <a href="mailto:mirikle.dev@gmail.com">Contact</a>
+</footer>
+
+</main>
+</body>
+</html>
