@@ -1,6 +1,6 @@
 # milo
 
-The public website for **Milo Journal**, a mood journal for Android.
+The public website for **Milo Journal**, a mood journal for iPhone and Android.
 
 The app's own source lives in a separate private repo. This one exists so the
 app has a public landing page and — more importantly — a stable privacy policy
