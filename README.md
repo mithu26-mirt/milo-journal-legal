@@ -15,12 +15,42 @@ URL, which Google Play and the App Store both require.
 
 | File | Purpose |
 |---|---|
-| `index.html` | Landing page |
+| `index.html` | Landing page and waitlist |
 | `privacy/index.html` | Privacy policy — **this URL is registered with Google Play** |
-| `milo.png` | Hero image, also used as the favicon |
+| `assets/` | Hero Milo, the five App Store screenshots, paper texture, favicons, Open Graph card |
 | `.nojekyll` | Serve the files as-is; no Jekyll build |
 
-Both pages are self-contained: inline CSS, no dependencies, no build step.
+Both pages are self-contained: inline CSS, no dependencies, no build step. The
+landing page's only network calls are Google Fonts and the waitlist POST.
+
+## The image assets are generated, not hand-made
+
+Everything in `assets/` is built from originals in the private app repo by
+`scripts/build-site-assets.py` there, and copied over. Editing one here by hand
+means the next run of that script silently reverts it. The originals are store
+and print sized — 11 MB in total — so the script's whole job is resizing each
+one to the largest size this page can actually display.
+
+## The waitlist
+
+Signups POST to a [Kit](https://kit.com) form endpoint — the same one Kit's own
+HTML embed uses, which takes no API key. The form ID is the `KIT_FORM_ID`
+constant in `index.html`'s script block. Every subscriber gets a `source` custom
+field, taken from a `?src=` query parameter if the link carries one, so a signup
+from a TikTok bio link is distinguishable from one that arrived any other way,
+and from the referring hostname otherwise.
+
+**Kit rather than Loops, and the reason is worth keeping:** Loops cannot send at
+all until you verify a sending domain over DNS, and this project owns no domain
+— `mithu26-mirt.github.io` belongs to GitHub. Kit's free tier sends from its own
+infrastructure, so no domain is needed to start. Buying one later is still an
+upgrade; it is just no longer a prerequisite for collecting a single address.
+
+Kit's v4 API is deliberately not used here. It authenticates with a secret key,
+and there is nowhere to hide one on a static page.
+
+There is no server here. GitHub Pages is static, and nothing on this site stores
+an email address itself.
 
 ## Keeping the policy in sync
 

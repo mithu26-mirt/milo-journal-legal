@@ -4,147 +4,571 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Milo Journal — a quiet place for how you feel</title>
-<meta name="description" content="Milo Journal is a mood journal for iPhone and Android. Pick how you feel, write about it, and watch your patterns emerge. Your entries never leave your phone.">
-<link rel="icon" href="milo.png">
-<meta property="og:title" content="Milo Journal">
-<meta property="og:description" content="Your mind deserves a place to rest. A quiet mood journal and daily diary.">
-<meta property="og:image" content="https://mithu26-mirt.github.io/milo/milo.png">
+<meta name="description" content="Milo Journal is a mood journal for iPhone and Android. Pick how you feel, write about it, and watch your patterns emerge. Your entries never leave your phone. Join the waitlist or try the iPhone beta.">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="theme-color" content="#FAF8F4">
+<meta property="og:title" content="Milo Journal — a quiet place for how you feel">
+<meta property="og:description" content="Your mind deserves a place to rest. A quiet mood journal and daily diary. Everything stays on your phone.">
+<meta property="og:image" content="https://mithu26-mirt.github.io/milo/assets/og.jpg">
 <meta property="og:url" content="https://mithu26-mirt.github.io/milo/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Indie+Flower&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
 <style>
+  /* ------------------------------------------------------------------
+     Palette and type are lifted straight from the app so the page and the
+     download feel like the same object:
+       colors  -> src/theme/typography.ts  (paperBg, ink, metaGrey, ...)
+       fonts   -> src/theme/typography.ts  (Indie Flower / Outfit / Caveat)
+       emotion -> src/theme/emotionPalettes.ts (each palette's circleTitle)
+     Light only, deliberately. Milo is paper. A dark-mode paper texture is
+     not a thing the app has anywhere, and inventing one here would be the
+     page telling a different story than the screenshots directly below it.
+     ------------------------------------------------------------------ */
   :root {
-    --ink: #24211e;
-    --muted: #5f5a54;
-    --rule: #e3ded6;
-    --bg: #fbf9f5;
-    --card: #ffffff;
-    --accent: #7a6a58;
+    color-scheme: light;
+
+    --paper: #FAF8F4;
+    --ink: #1A1A1A;
+    --meta: #4A4A4A;
+    --hint: #888888;
+    --rule: #DEDEDE;
+    --card: #FFFFFF;
+    --button: #3A3A3A;
+
+    --ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --hand: 'Indie Flower', var(--ui);
+    --meta-font: 'Caveat', var(--ui);
+
+    --happiness: #F5C040;
+    --sadness: #3F6CB1;
+    --anger: #D86048;
+    --love: #B13E3E;
+    --anxiety: #6D51BA;
+    --low: #676767;
+    --discomfort: #DE7C8A;
+    --surprise: #40AA8E;
+    --calm: #90B888;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #ece7e0;
-      --muted: #a9a29a;
-      --rule: #3a3632;
-      --bg: #1b1917;
-      --card: #232120;
-      --accent: #cbb89e;
-    }
-  }
+
   * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
   body {
     margin: 0;
-    padding: 3.5rem 1.25rem 4rem;
-    background: var(--bg);
+    /* The `.shots` rail deliberately bleeds past `main` to the full viewport
+       width; without this the page grows a horizontal scrollbar of exactly
+       the scrollbar's own width. */
+    overflow-x: hidden;
+    /* The texture sits on top of the flat paper colour rather than replacing
+       it, so the page is already the right shade before the JPEG decodes.
+       The flat wash in front of it is doing real work, not decoration: the
+       raw crumple photo blown up to `cover` on a desktop viewport reads as
+       grey concrete, several shades below the app's own paper. In the app it
+       is only ever seen at phone width. */
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(rgba(250, 248, 244, .62), rgba(250, 248, 244, .62)),
+      url('assets/paper.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-attachment: fixed;
     color: var(--ink);
-    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
+    font: 400 17px/1.6 var(--ui);
   }
-  main { max-width: 40rem; margin: 0 auto; }
+  /* background-attachment: fixed is a known repaint cost on iOS Safari and
+     is ignored there anyway — pin it to the top instead of fighting it. */
+  @media (max-width: 820px) {
+    body { background-attachment: scroll; background-size: 100% auto, 100% auto; background-repeat: repeat-y; }
+  }
 
-  header { text-align: center; margin-bottom: 3.5rem; }
-  .hero {
-    width: 150px; height: 150px;
-    display: block; margin: 0 auto 1.25rem;
+  main { max-width: 62rem; margin: 0 auto; padding: 0 1.25rem 1rem; }
+
+  section { margin: 0 auto 4.5rem; }
+
+  h1, h2 { font-weight: 500; letter-spacing: -0.01em; }
+
+  a { color: var(--ink); text-underline-offset: 3px; }
+
+  .note {
+    font-family: var(--meta-font);
+    font-size: 1.15rem;
+    line-height: 1.35;
+    color: var(--meta);
   }
-  h1 {
-    font-size: 2rem;
-    letter-spacing: -0.02em;
-    margin: 0 0 .5rem;
+
+  /* ---------- hero ---------- */
+
+  header {
+    text-align: center;
+    padding: 3.25rem 0 0;
+    margin-bottom: 3rem;
   }
-  .tagline {
-    font-size: 1.2rem;
-    color: var(--muted);
-    margin: 0 0 1.5rem;
+  .milo {
+    width: 190px; height: auto;
+    display: block; margin: 0 auto .75rem;
   }
   .badge {
     display: inline-block;
-    padding: .3rem .8rem;
+    font-family: var(--meta-font);
+    font-size: 1.1rem;
+    color: var(--meta);
+    border: 1px solid var(--rule);
+    background: rgba(255,255,255,.6);
+    border-radius: 999px;
+    padding: .1rem .85rem .2rem;
+    margin-bottom: 1.1rem;
+  }
+  h1 {
+    font-family: var(--hand);
+    font-size: clamp(2.4rem, 8vw, 3.6rem);
+    line-height: 1.12;
+    margin: 0 0 .9rem;
+    font-weight: 400;
+  }
+  .lede {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    color: var(--meta);
+  }
+
+  /* ---------- the two calls to action ---------- */
+
+  .cta-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    max-width: 46rem;
+    margin: 0 auto;
+    align-items: stretch;
+  }
+  @media (max-width: 700px) { .cta-pair { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+    padding: 1.5rem 1.4rem;
+    box-shadow: 0 2px 10px rgba(26,26,26,.05);
+  }
+  .card h2 {
+    font-size: 1.15rem;
+    margin: 0 0 .35rem;
+  }
+  .card > .note { margin: 0 0 1.1rem; }
+  .card form, .card .spacer { margin-top: auto; }
+  .cta-pair .card { display: flex; flex-direction: column; }
+
+  input[type="email"] {
+    width: 100%;
+    font: 400 1rem var(--ui);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: .8rem .9rem;
+    margin-bottom: .6rem;
+  }
+  input[type="email"]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  /* PrimaryButton's own shape: a dark pill, full width, quiet. */
+  .btn {
+    display: block;
+    width: 100%;
+    font: 500 1rem var(--ui);
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background: var(--button);
+    border: 0;
+    border-radius: 999px;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .btn:hover { opacity: .88; }
+  .btn:active { transform: scale(.985); }
+  .btn[disabled] { background: #CECECE; color: #E5E5E5; cursor: default; }
+  .btn.secondary {
+    color: var(--ink);
+    background: transparent;
+    border: 1.5px solid var(--ink);
+  }
+
+  /* The honeypot. Off-screen rather than display:none, which some bots skip. */
+  .hp {
+    position: absolute; left: -9999px;
+    width: 1px; height: 1px; overflow: hidden;
+  }
+
+  .form-msg {
+    font-family: var(--meta-font);
+    font-size: 1.15rem;
+    margin: .7rem 0 0;
+    min-height: 1.35em;
+  }
+  .form-msg.error { color: #B04028; }
+
+  /* ---------- screenshots ---------- */
+
+  .shots {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: .5rem .25rem 1.25rem;
+    /* Bleed the rail to the full viewport so a phone can swipe the last shot
+       fully into view instead of it being trapped behind `main`'s padding. */
+    margin-inline: calc(50% - 50vw);
+    padding-inline: max(1.25rem, calc(50vw - 31rem));
+    scrollbar-width: thin;
+  }
+  .shots img {
+    flex: 0 0 auto;
+    width: 260px;
+    height: auto;
+    border-radius: 18px;
+    border: 1px solid var(--rule);
+    box-shadow: 0 3px 14px rgba(26,26,26,.07);
+    scroll-snap-align: center;
+  }
+
+  /* ---------- emotions ---------- */
+
+  .emotions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem .6rem;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  .emotions li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    background: rgba(255,255,255,.75);
     border: 1px solid var(--rule);
     border-radius: 999px;
-    font-size: .8rem;
-    color: var(--muted);
-    letter-spacing: .02em;
+    padding: .3rem .85rem .3rem .45rem;
+    font-size: .95rem;
+  }
+  .dot {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    background: var(--c);
   }
 
-  h2 {
-    font-size: 1.1rem;
-    margin: 2.75rem 0 .75rem;
-    letter-spacing: -0.005em;
-  }
-  p { margin: 0 0 1rem; }
+  /* ---------- three points ---------- */
 
-  .points { list-style: none; padding: 0; margin: 0; }
+  .points {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.1rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
   .points li {
     background: var(--card);
     border: 1px solid var(--rule);
-    border-radius: 14px;
-    padding: 1rem 1.15rem;
-    margin-bottom: .75rem;
+    border-radius: 20px;
+    padding: 1.35rem 1.3rem;
+    box-shadow: 0 2px 10px rgba(26,26,26,.05);
   }
-  .points strong { display: block; margin-bottom: .2rem; }
-  .points span { color: var(--muted); font-size: .95rem; }
+  .points strong { display: block; font-weight: 500; margin-bottom: .35rem; }
+  .points span { color: var(--meta); font-size: .97rem; }
 
-  a { color: var(--accent); }
+  .section-head { text-align: center; margin: 0 0 1.5rem; }
+  .section-head h2 {
+    font-family: var(--hand);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 5vw, 2.3rem);
+    margin: 0 0 .3rem;
+  }
+  .section-head p { margin: 0; color: var(--meta); font-size: 1rem; }
 
-  footer {
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--rule);
-    color: var(--muted);
-    font-size: .9rem;
+  /* ---------- closing waitlist ---------- */
+
+  .closer {
+    max-width: 32rem;
+    margin: 0 auto;
     text-align: center;
   }
-  footer a { margin: 0 .5rem; }
+  .closer form { display: flex; flex-direction: column; }
+
+  footer {
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 1.6rem 1.25rem 3rem;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    color: var(--meta);
+    font-size: .92rem;
+  }
+  footer a { margin: 0 .45rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
 </style>
 </head>
 <body>
+
 <main>
 
 <header>
-  <img class="hero" src="milo.png" alt="Milo, a hand-painted notebook character with closed eyes and a calm smile">
-  <h1>Milo Journal</h1>
-  <p class="tagline">Your mind deserves a place to rest.</p>
+  <img class="milo" src="assets/milo.png" width="380" height="457"
+       alt="Milo, a hand-painted notebook character with closed eyes and a calm smile">
   <span class="badge">In beta</span>
+  <h1>Your mind deserves<br>a place to rest.</h1>
+  <p class="lede">Milo Journal is a quiet mood journal. Pick how you actually feel,
+  write about it, and watch the patterns turn up on their own. Nothing you write
+  ever leaves your phone.</p>
 </header>
 
-<h2>What it is</h2>
-<p>A mood journal. You start by choosing how you actually feel — nine emotions,
-each with its own set of more specific ones underneath — and then you write.
-Over time you can look back and see the shape of it.</p>
-<p>Milo is the notebook who keeps you company while you do.</p>
+<section class="cta-pair" id="join">
 
-<h2>What makes it different</h2>
-<ul class="points">
-  <li>
-    <strong>Your entries never leave your phone</strong>
-    <span>No account, no login, no cloud, no server storing what you wrote.
-    Everything lives on your device.</span>
-  </li>
-  <li>
-    <strong>Feelings you can actually name</strong>
-    <span>Not a 1–5 slider. Nine emotions with sub-emotions underneath, because
-    “bad” and “anxious” and “lonely” are not the same day.</span>
-  </li>
-  <li>
-    <strong>Gentle, not gamified</strong>
-    <span>There is a streak, but nothing scolds you for missing a day. Writing
-    once is worth something on its own.</span>
-  </li>
-</ul>
+  <div class="card">
+    <h2>Join the waitlist</h2>
+    <p class="note">One email when Milo lands on the App Store and Google Play.
+    Nothing else, ever.</p>
+    <form data-waitlist novalidate>
+      <label class="hp" aria-hidden="true">
+        Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off">
+      </label>
+      <label for="email-top" class="hp">Email address</label>
+      <input id="email-top" type="email" name="email" required
+             autocomplete="email" inputmode="email" placeholder="you@example.com">
+      <button class="btn" type="submit">Join the waitlist</button>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 
-<h2>Where to get it</h2>
-<p><strong>iPhone</strong> — Milo Journal is in open beta on TestFlight.
-<a href="https://testflight.apple.com/join/4rp3F8Da">Join the beta</a>. You’ll
-need Apple’s free TestFlight app installed first.</p>
-<p><strong>Android</strong> — still in testing and not on Google Play yet. Email
-<a href="mailto:mirikle.dev@gmail.com">mirikle.dev@gmail.com</a> to be added as
-a tester, or to hear when it’s out.</p>
+  <div class="card">
+    <h2>Or try it right now</h2>
+    <p class="note">Milo is in open beta on iPhone. It is free, and it is the
+    finished app — not a demo.</p>
+    <div class="spacer">
+      <a class="btn secondary" href="https://testflight.apple.com/join/4rp3F8Da">
+        Test on iPhone via TestFlight
+      </a>
+      <p class="note" style="margin:.7rem 0 0; text-align:center;">
+        Needs Apple’s free TestFlight app first.<br>
+        Android testing is by email — <a href="mailto:mirikle.dev@gmail.com?subject=Milo%20Android%20beta">ask to be added</a>.
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>What it looks like</h2>
+    <p>Five screens from the app itself.</p>
+  </div>
+  <div class="shots">
+    <img src="assets/shot-01-meet-milo.jpg" width="560" height="1214" loading="lazy"
+         alt="Find your feeling — choosing Happiness, then the specific feelings underneath it">
+    <img src="assets/shot-02-notice-your-mood.jpg" width="560" height="1214" loading="lazy"
+         alt="Notice your mood — a chart of your emotions, a balance bar, and a calendar of your days">
+    <img src="assets/shot-03-say-what-you-feel.jpg" width="560" height="1214" loading="lazy"
+         alt="Say what you feel — writing an entry about a peaceful day">
+    <img src="assets/shot-04-your-words-stay-yours.jpg" width="560" height="1214" loading="lazy"
+         alt="Your words stay yours — a list of past entries">
+    <img src="assets/shot-05-grow-at-your-own-pace.jpg" width="560" height="1214" loading="lazy"
+         alt="Every emotion is welcome — the nine emotions on the selection screen, hard ones included">
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>Start with the feeling</h2>
+    <p>Nine of them, each opening into more specific ones underneath.
+    Lonely isn’t anxious. Content isn’t excited.</p>
+  </div>
+  <ul class="emotions">
+    <li><span class="dot" style="--c: var(--happiness)"></span>Happiness</li>
+    <li><span class="dot" style="--c: var(--sadness)"></span>Sadness</li>
+    <li><span class="dot" style="--c: var(--anger)"></span>Anger</li>
+    <li><span class="dot" style="--c: var(--love)"></span>Love</li>
+    <li><span class="dot" style="--c: var(--anxiety)"></span>Anxiety</li>
+    <li><span class="dot" style="--c: var(--low)"></span>Low</li>
+    <li><span class="dot" style="--c: var(--discomfort)"></span>Discomfort</li>
+    <li><span class="dot" style="--c: var(--surprise)"></span>Surprise</li>
+    <li><span class="dot" style="--c: var(--calm)"></span>Calm</li>
+  </ul>
+</section>
+
+<section>
+  <div class="section-head">
+    <h2>What makes it different</h2>
+  </div>
+  <ul class="points">
+    <li>
+      <strong>Your entries never leave your phone</strong>
+      <span>No account, no login, no cloud, no server holding what you wrote.
+      Everything lives on your device.</span>
+    </li>
+    <li>
+      <strong>Feelings you can actually name</strong>
+      <span>Not a 1–5 slider. Nine emotions with sub-emotions underneath, because
+      “bad” and “anxious” and “lonely” are not the same day.</span>
+    </li>
+    <li>
+      <strong>Gentle, not gamified</strong>
+      <span>There is a streak, but nothing scolds you for missing a day.
+      Writing once is worth something on its own.</span>
+    </li>
+  </ul>
+</section>
+
+<section class="closer">
+  <div class="section-head">
+    <h2>Know when it’s out</h2>
+    <p>One email at launch. That’s the whole plan.</p>
+  </div>
+  <form data-waitlist novalidate>
+    <label class="hp" aria-hidden="true">
+      Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off">
+    </label>
+    <label for="email-bottom" class="hp">Email address</label>
+    <input id="email-bottom" type="email" name="email" required
+           autocomplete="email" inputmode="email" placeholder="you@example.com">
+    <button class="btn" type="submit">Join the waitlist</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+</main>
 
 <footer>
   <a href="privacy/">Privacy policy</a> ·
+  <a href="https://milomood.userjot.com/">Feedback board</a> ·
   <a href="mailto:mirikle.dev@gmail.com">Contact</a>
+  <p class="note" style="margin:.6rem 0 0;">Made by one person. Milo says hi.</p>
 </footer>
 
-</main>
+<script>
+(function () {
+  'use strict';
+
+  /* Kit's (formerly ConvertKit's) public form endpoint — the same one their
+     own HTML embed posts to. Paste the form ID from
+     Kit -> Grow -> Landing Pages & Forms -> (your form) -> Embed -> HTML;
+     it is the numeric segment of the `action` URL in that snippet.
+
+     No API key appears here on purpose. Kit's v4 API authenticates with a
+     SECRET key, which must never be published in a page anyone can view
+     source on. This endpoint needs no key at all.
+
+     Until the ID is filled in, the forms fail visibly rather than pretending
+     to succeed — an address silently dropped is worse than one refused. */
+  var KIT_FORM_ID = 'PASTE_KIT_FORM_ID_HERE';
+  var ENDPOINT = 'https://app.convertkit.com/forms/' + KIT_FORM_ID + '/subscriptions';
+
+  var THANKS = 'You’re on the list. Milo will write once.';
+
+  /* Where the visitor came from, so a TikTok signup is distinguishable from
+     a Reels one. Reads ?src= first (put it in the bio link), then falls back
+     to the referrer's host. Sent as a Kit custom field — create one named
+     `source` under Subscribers -> Custom fields, or it is simply dropped. */
+  function source() {
+    var q = new URLSearchParams(location.search).get('src');
+    if (q) return q.slice(0, 40);
+    if (!document.referrer) return 'milo-site';
+    try { return new URL(document.referrer).hostname; } catch (e) { return 'milo-site'; }
+  }
+
+  document.querySelectorAll('form[data-waitlist]').forEach(function (form) {
+    var input = form.querySelector('input[type="email"]');
+    var button = form.querySelector('button');
+    var msg = form.querySelector('.form-msg');
+    var honeypot = form.querySelector('input[name="website"]');
+
+    function say(text, isError) {
+      msg.textContent = text;
+      msg.classList.toggle('error', !!isError);
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      /* A bot filled the hidden field. Show the same success copy it would
+         have seen anyway and send nothing. */
+      if (honeypot.value) { say(THANKS, false); return; }
+
+      var email = input.value.trim();
+      if (!email || email.indexOf('@') < 1 || email.indexOf('.', email.indexOf('@')) < 0) {
+        say('That doesn’t look like an email address.', true);
+        input.focus();
+        return;
+      }
+
+      if (KIT_FORM_ID === 'PASTE_KIT_FORM_ID_HERE') {
+        say('The waitlist isn’t connected yet — email mirikle.dev@gmail.com.', true);
+        return;
+      }
+
+      button.disabled = true;
+      say('Sending…', false);
+
+      var body = new URLSearchParams();
+      body.set('email_address', email);
+      body.set('fields[source]', source());
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+          /* Without this Kit answers with the HTML of its own thank-you
+             page instead of JSON. */
+          'Accept': 'application/json'
+        },
+        body: body.toString()
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          /* A repeat address is a success here — Kit treats resubscribing as
+             idempotent rather than an error, so there is no duplicate case to
+             handle separately. */
+          form.innerHTML = '<p class="form-msg">' + THANKS + '</p>';
+        })
+        .catch(function () {
+          /* Last resort: submit the form for real. It costs the visitor the
+             page (Kit's own confirmation renders instead) but the address is
+             captured, which beats losing it to a CORS or network failure. */
+          var fallback = document.createElement('form');
+          fallback.method = 'POST';
+          fallback.action = ENDPOINT;
+          body.forEach(function (value, key) {
+            var field = document.createElement('input');
+            field.type = 'hidden';
+            field.name = key;
+            field.value = value;
+            fallback.appendChild(field);
+          });
+          document.body.appendChild(fallback);
+          fallback.submit();
+        });
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
