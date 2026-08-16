@@ -89,14 +89,17 @@ the app does and does not collect. It is written to match what the app’s code
 actually does; if the app changes, this policy is updated with it.</p>
 
 <h2>The short version</h2>
-<p><strong>Your journal entries never leave your phone.</strong> There is no
-account, no login, and no server that stores what you write. Everything you type
-is saved only in the app’s own storage on your device.</p>
+<p><strong>Your journal entries stay on your device unless you choose a backup.</strong>
+There is no account, no login, and no server that stores what you write. Manual
+JSON exports go wherever you choose to share them. Automatic backup, when
+enabled, writes a local file that may be included in your device’s iCloud or
+Google backup according to your platform settings.</p>
 <p>The app does send <strong>anonymous usage analytics</strong> so we can see
 which parts of the app people use and where they get stuck.</p>
 
 <h2>What stays on your device only</h2>
-<p>All of this is stored locally on your phone and is never transmitted anywhere:</p>
+<p>All of this is stored locally on your phone and is not transmitted by Milo
+unless you explicitly export or enable automatic backup:</p>
 <ul>
   <li><strong>The text of every journal entry.</strong></li>
   <li>The emotions and sub-emotions attached to each entry.</li>
@@ -104,8 +107,9 @@ which parts of the app people use and where they get stuck.</p>
   <li>Your settings: Milo’s colour, reminder times, sound preference.</li>
   <li>Your streak history and entry count.</li>
 </ul>
-<p>Uninstalling the app deletes all of it permanently. There is no backup and no
-way for anyone — including us — to recover it.</p>
+<p>Uninstalling the app deletes the app’s local copy. A platform backup or a file
+you exported may remain in the destination you selected, and Milo cannot access
+or recover those copies.</p>
 
 <h2>What is collected</h2>
 <p>The app uses <strong>PostHog</strong> for anonymous product analytics. On first
